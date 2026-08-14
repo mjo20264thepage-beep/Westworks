@@ -8,7 +8,6 @@
   <style>
     :root {
       --green: #1DCF9F;
-      --green-dark: #16a085;
       --bg: #121212;
       --card: #1e1e1e;
       --text: #ffffff;
@@ -59,7 +58,7 @@
     }
     .login-btn {
       width: 100%; padding: 16px; margin-top: 12px; border: none; border-radius: 14px;
-      background: white; color: var(--green-dark); font-size: 16px; font-weight: 600;
+      background: white; color: #0f9b7a; font-size: 16px; font-weight: 600;
     }
     .demo-hint { text-align: center; margin-top: 24px; font-size: 13px; opacity: 0.8; }
 
@@ -98,8 +97,8 @@
       border-radius: 18px; padding: 18px 18px 14px; color: #111;
     }
     .balance-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .balance-label { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; }
-    .balance-amount { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+    .balance-label { font-size: 13px; font-weight: 500; }
+    .balance-amount { font-size: 28px; font-weight: 700; }
     .add-money {
       background: #111; color: white; border: none; padding: 8px 14px;
       border-radius: 20px; font-size: 13px; font-weight: 600;
@@ -170,164 +169,74 @@
     .nav-item.active { color: var(--green); }
     .nav-item svg { width: 22px; height: 22px; }
 
-    /* ===== TRANSFER PAGE (matches screenshot) ===== */
+    /* TRANSFER PAGE */
     .transfer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px;
+      display: flex; justify-content: space-between; align-items: center; padding: 16px;
     }
-    .transfer-header .back {
-      background: none; border: none; color: white; font-size: 22px;
-    }
-    .transfer-header h2 {
-      font-size: 17px; font-weight: 600;
-    }
-    .transfer-header .history {
-      color: var(--green); font-size: 14px; font-weight: 500;
-    }
+    .transfer-header .back { background: none; border: none; color: white; font-size: 22px; }
+    .transfer-header h2 { font-size: 17px; font-weight: 600; }
+    .transfer-header .history { color: var(--green); font-size: 14px; }
 
     .ad-banner {
       margin: 0 16px 12px;
       background: linear-gradient(90deg, #0a3d2e, #1a5c45);
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
+      border-radius: 12px; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .ad-banner .ad-text h3 {
-      font-size: 15px; font-weight: 700; margin-bottom: 4px;
-    }
-    .ad-banner .ad-text p {
-      font-size: 12px; opacity: 0.9;
-    }
-    .ad-banner .claim-btn {
-      background: white; color: #111;
-      border: none; padding: 8px 14px;
+    .ad-banner h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .ad-banner p { font-size: 12px; opacity: 0.9; }
+    .claim-btn {
+      background: white; color: #111; border: none; padding: 8px 14px;
       border-radius: 20px; font-size: 12px; font-weight: 600;
     }
 
     .free-transfer {
-      margin: 0 16px 16px;
-      background: #4c1d95;
-      border-radius: 12px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-      font-weight: 500;
+      margin: 0 16px 16px; background: #4c1d95; border-radius: 12px;
+      padding: 12px 16px; font-size: 14px; font-weight: 500;
     }
 
     .transfer-card {
-      background: var(--card);
-      margin: 0 16px 16px;
-      border-radius: 16px;
-      padding: 20px;
+      background: var(--card); margin: 0 16px 16px; border-radius: 16px; padding: 20px;
     }
+    .section-label {
+      font-size: 12px; color: var(--green); font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      margin: 16px 0 10px;
+    }
+    .section-label:first-child { margin-top: 0; }
+
     .transfer-card label {
-      display: block;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 8px;
+      display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px;
     }
     .transfer-card input, .transfer-card select {
-      width: 100%;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid #333;
-      padding: 12px 0;
-      color: white;
-      font-size: 15px;
-      outline: none;
-      margin-bottom: 18px;
+      width: 100%; background: transparent; border: none;
+      border-bottom: 1px solid #333; padding: 11px 0;
+      color: white; font-size: 15px; outline: none; margin-bottom: 16px;
     }
-    .transfer-card input::placeholder {
-      color: #555;
-    }
+    .transfer-card input::placeholder { color: #555; }
+
     .next-btn {
-      width: 100%;
-      padding: 16px;
-      background: var(--green);
-      color: #111;
-      border: none;
-      border-radius: 30px;
-      font-size: 16px;
-      font-weight: 600;
-      margin-top: 8px;
+      width: 100%; padding: 16px; background: var(--green); color: #111;
+      border: none; border-radius: 30px; font-size: 16px; font-weight: 600; margin-top: 8px;
     }
 
     .monitor-row {
-      margin: 0 16px 16px;
-      background: var(--card);
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 14px;
+      margin: 0 16px 16px; background: var(--card); border-radius: 12px;
+      padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-size: 14px;
     }
     .monitor-row .icon {
-      width: 36px; height: 36px;
-      background: #1a3a2f;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--green);
+      width: 36px; height: 36px; background: #1a3a2f; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; color: var(--green);
     }
 
-    .recents-section {
-      margin: 0 16px;
-    }
-    .recents-tabs {
-      display: flex;
-      gap: 24px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid #333;
-      padding-bottom: 8px;
-    }
-    .recents-tabs span {
-      font-size: 14px;
-      color: var(--muted);
-      padding-bottom: 8px;
-      cursor: pointer;
-    }
-    .recents-tabs span.active {
-      color: var(--green);
-      border-bottom: 2px solid var(--green);
-    }
-    .recent-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 0;
-      border-bottom: 1px solid #222;
-    }
-    .recent-item .name {
-      font-size: 14px; font-weight: 500;
-    }
-    .recent-item .details {
-      font-size: 12px; color: var(--muted); margin-top: 2px;
-    }
-    .recent-item .circle {
-      width: 28px; height: 28px;
-      border: 2px solid var(--green);
-      border-radius: 50%;
-    }
-
-    /* SMS + Receipt screens (same as before) */
+    /* SMS + Receipt */
     #sms-screen, #receipt-screen {
       display: none; position: absolute; inset: 0;
-      background: #0d0d0d; z-index: 95; overflow-y: auto;
-      padding: 24px 16px 40px;
+      background: #0d0d0d; z-index: 95; overflow-y: auto; padding: 24px 16px 40px;
     }
     #sms-screen.show, #receipt-screen.show { display: block; }
 
-    .sms-box {
-      background: #1e1e1e; border-radius: 16px; padding: 24px; margin-top: 20px;
-    }
+    .sms-box { background: #1e1e1e; border-radius: 16px; padding: 24px; margin-top: 20px; }
     .sms-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
     .sms-icon {
       width: 42px; height: 42px; background: #1a3a2f; border-radius: 50%;
@@ -349,9 +258,7 @@
     .btn-view-receipt { background: var(--green); color: #111; }
     .btn-done-sms { background: #333; color: white; }
 
-    .ticket {
-      background: #1c1c1c; border-radius: 16px; padding: 24px 20px;
-    }
+    .ticket { background: #1c1c1c; border-radius: 16px; padding: 24px 20px; }
     .ticket-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
     .ticket-logo { font-size: 22px; font-weight: 700; color: var(--green); display: flex; align-items: center; gap: 6px; }
     .ticket-logo span {
@@ -364,10 +271,13 @@
     .ticket-status { text-align: center; color: var(--muted); font-size: 14px; }
     .ticket-date { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 24px; }
     .ticket-divider { border-top: 1px dashed #444; margin: 18px 0; }
-    .ticket-row { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 13px; }
+    .ticket-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 13px; }
     .ticket-row .label { color: var(--muted); }
     .ticket-row .value { text-align: right; font-weight: 500; max-width: 60%; }
-    .ticket-section { margin-bottom: 6px; font-size: 12px; color: var(--muted); text-transform: uppercase; }
+    .ticket-section {
+      margin: 16px 0 8px; font-size: 12px; color: var(--green);
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
     .ticket-footer {
       margin-top: 24px; padding-top: 16px; border-top: 1px dashed #444;
       font-size: 12px; color: var(--muted); line-height: 1.5; text-align: center;
@@ -532,7 +442,7 @@
         </div>
       </div>
 
-      <!-- ========== TRANSFER PAGE (NEW DESIGN) ========== -->
+      <!-- ========== TRANSFER PAGE ========== -->
       <div id="view-transfer" class="view">
         <div class="transfer-header">
           <button class="back" onclick="switchView('home')">‹</button>
@@ -540,23 +450,32 @@
           <span class="history">History</span>
         </div>
 
-        <!-- Ad Banner -->
         <div class="ad-banner">
-          <div class="ad-text">
+          <div>
             <h3>Deposit & Claim up to 100% Coupon</h3>
             <p>iLOTBET Special Offer</p>
           </div>
           <button class="claim-btn">Claim Now</button>
         </div>
 
-        <!-- Free transfers -->
         <div class="free-transfer">
           ⚡ Free transfers for the day: 2
         </div>
 
-        <!-- Form Card -->
         <div class="transfer-card">
-          <label>Recipient Account</label>
+          <!-- SENDER -->
+          <div class="section-label">Sender Details</div>
+          
+          <label>Sender Name</label>
+          <input type="text" id="sender-name" placeholder="Enter Sender Full Name" value="ABDULAFEEZ AYOMIDE MUSA" />
+
+          <label>Sender Account Number</label>
+          <input type="text" id="sender-account" placeholder="Enter Sender Account Number" value="9061234202" />
+
+          <!-- RECIPIENT -->
+          <div class="section-label">Recipient Details</div>
+
+          <label>Recipient Account Number</label>
           <input type="text" id="transfer-account" placeholder="Enter 10 digits Account Number" maxlength="10" />
 
           <label>Recipient Name</label>
@@ -581,34 +500,10 @@
           <button class="next-btn" onclick="startTransfer()">Next</button>
         </div>
 
-        <!-- Monitor -->
         <div class="monitor-row">
           <div class="icon">📡</div>
           <div style="flex:1">Bank Transfer Success Rate Monitor</div>
           <span>›</span>
-        </div>
-
-        <!-- Recents -->
-        <div class="recents-section">
-          <div class="recents-tabs">
-            <span class="active">Recents</span>
-            <span>Favourites</span>
-          </div>
-
-          <div class="recent-item">
-            <div>
-              <div class="name">YETUNDE OLUBUKONLA FAGBEMI</div>
-              <div class="details">9031421699 OPay</div>
-            </div>
-            <div class="circle"></div>
-          </div>
-          <div class="recent-item">
-            <div>
-              <div class="name">FAITH SAMUEL TAIYELOLU</div>
-              <div class="details">6562147259 OPay</div>
-            </div>
-            <div class="circle"></div>
-          </div>
         </div>
       </div>
 
@@ -691,7 +586,7 @@
           <div class="sms-icon">💬</div>
           <div>
             <div style="font-weight:600;">Message to Recipient</div>
-            <div style="font-size:13px;color:var(--muted);" id="sms-number">to 0803****375</div>
+            <div style="font-size:13px;color:var(--muted);" id="sms-number"></div>
           </div>
         </div>
 
@@ -710,7 +605,7 @@
 
     <!-- RECEIPT -->
     <div id="receipt-screen">
-      <div class="receipt-header" style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
         <button onclick="closeReceipt()" style="background:none;border:none;color:white;font-size:20px;">‹</button>
         <span style="font-weight:600;">Share Receipt</span>
       </div>
@@ -718,7 +613,7 @@
       <div class="ticket">
         <div class="ticket-top">
           <div class="ticket-logo"><span>O</span> OPay</div>
-          <div class="ticket-title">Transaction Receipt</div>
+          <div style="font-size:13px;color:var(--muted);">Transaction Receipt</div>
         </div>
 
         <div class="ticket-amount">
@@ -729,16 +624,34 @@
 
         <div class="ticket-divider"></div>
 
-        <div class="ticket-section">Recipient Details</div>
+        <!-- SENDER -->
+        <div class="ticket-section">Sender Details</div>
         <div class="ticket-row">
-          <span class="label"></span>
-          <span class="value" id="r-recipient"></span>
+          <span class="label">Sender Name</span>
+          <span class="value" id="r-sender-name"></span>
+        </div>
+        <div class="ticket-row">
+          <span class="label">Sender Account</span>
+          <span class="value" id="r-sender-account"></span>
+        </div>
+        <div class="ticket-row">
+          <span class="label">Sender Bank</span>
+          <span class="value">OPay</span>
         </div>
 
-        <div class="ticket-section" style="margin-top:16px;">Sender Details</div>
+        <!-- RECIPIENT -->
+        <div class="ticket-section">Recipient Details</div>
         <div class="ticket-row">
-          <span class="label"></span>
-          <span class="value">ABDULAFEEZ AYOMIDE MUSA<br>PalmPay | 906****202</span>
+          <span class="label">Recipient Name</span>
+          <span class="value" id="r-recipient-name"></span>
+        </div>
+        <div class="ticket-row">
+          <span class="label">Recipient Account</span>
+          <span class="value" id="r-recipient-account"></span>
+        </div>
+        <div class="ticket-row">
+          <span class="label">Recipient Bank</span>
+          <span class="value" id="r-recipient-bank"></span>
         </div>
 
         <div class="ticket-divider"></div>
@@ -822,12 +735,16 @@
     }
 
     function startTransfer() {
+      const senderName = document.getElementById("sender-name").value.trim();
+      const senderAccount = document.getElementById("sender-account").value.trim();
       const account = document.getElementById("transfer-account").value.trim();
       const name = document.getElementById("transfer-name").value.trim();
       const bank = document.getElementById("transfer-bank").value;
       const amount = parseFloat(document.getElementById("transfer-amount").value);
 
-      if (!account || account.length < 10) return showToast("Enter valid 10-digit account");
+      if (!senderName) return showToast("Enter sender name");
+      if (!senderAccount) return showToast("Enter sender account number");
+      if (!account || account.length < 10) return showToast("Enter valid 10-digit recipient account");
       if (!name) return showToast("Enter recipient name");
       if (!bank) return showToast("Select bank");
       if (!amount || amount < 100) return showToast("Minimum transfer is ₦100");
@@ -836,8 +753,10 @@
       pendingAction = { 
         type: "transfer", 
         amount, 
-        recipient: account, 
+        senderName: senderName.toUpperCase(),
+        senderAccount,
         recipientName: name.toUpperCase(),
+        recipientAccount: account,
         bank 
       };
       document.getElementById("pin-desc").textContent = `Transfer ₦${amount.toLocaleString()} to ${name}`;
@@ -851,7 +770,15 @@
       if (!amount || amount < 50) return showToast("Min ₦50");
       if (amount > balance) return showToast("Insufficient balance");
 
-      pendingAction = { type: "airtime", amount, recipient: phone, recipientName: phone, bank: selectedNetwork };
+      pendingAction = { 
+        type: "airtime", 
+        amount, 
+        senderName: "ABDULAFEEZ AYOMIDE MUSA",
+        senderAccount: "9061234202",
+        recipientName: phone, 
+        recipientAccount: phone, 
+        bank: selectedNetwork 
+      };
       document.getElementById("pin-desc").textContent = `${selectedNetwork} Airtime ₦${amount.toLocaleString()}`;
       openPinModal();
     }
@@ -883,18 +810,17 @@
           hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
         }).replace(',', '');
 
-        const ref = generateRef();
-        const session = generateSession();
-
         lastReceipt = {
           amount: pendingAction.amount,
           type: pendingAction.type === "transfer" ? "Bank Deposit" : "Airtime Purchase",
+          senderName: pendingAction.senderName,
+          senderAccount: pendingAction.senderAccount,
           recipientName: pendingAction.recipientName,
-          recipient: pendingAction.recipient,
+          recipientAccount: pendingAction.recipientAccount,
           bank: pendingAction.bank,
           date: dateStr,
-          ref: ref,
-          session: session
+          ref: generateRef(),
+          session: generateSession()
         };
 
         showSmsSimulation(lastReceipt);
@@ -903,21 +829,20 @@
         document.getElementById("transfer-account").value = "";
         document.getElementById("transfer-name").value = "";
         document.getElementById("transfer-amount").value = "";
-        document.getElementById("airtime-amount").value = "";
       }
       pendingAction = null;
     }
 
     function showSmsSimulation(data) {
-      const masked = data.recipient.length >= 10 
-        ? data.recipient.slice(0,4) + "****" + data.recipient.slice(-3) 
-        : data.recipient;
+      const masked = data.recipientAccount.length >= 10 
+        ? data.recipientAccount.slice(0,4) + "****" + data.recipientAccount.slice(-3) 
+        : data.recipientAccount;
 
       document.getElementById("sms-number").textContent = "to " + masked;
 
-      const smsText = `OPay Alert: You have received ₦${data.amount.toLocaleString('en-NG', {minimumFractionDigits:2})} from ABDULAFEEZ AYOMIDE MUSA.
+      const smsText = `OPay Alert: You have received ₦${data.amount.toLocaleString('en-NG', {minimumFractionDigits:2})} from ${data.senderName}.
 Recipient: ${data.recipientName}
-Your new balance is ₦XX,XXX.XX.
+Account: ${data.recipientAccount}
 Ref: ${data.ref}
 Thank you for using OPay.`;
 
@@ -938,10 +863,20 @@ Thank you for using OPay.`;
     function showReceipt(data) {
       document.getElementById("r-amount").textContent = "₦" + data.amount.toLocaleString('en-NG', {minimumFractionDigits:2});
       document.getElementById("r-date").textContent = data.date;
-      document.getElementById("r-recipient").innerHTML = `${data.recipientName}<br>${data.bank} | ${data.recipient.slice(0,3)}****${data.recipient.slice(-3)}`;
+
+      // Sender
+      document.getElementById("r-sender-name").textContent = data.senderName;
+      document.getElementById("r-sender-account").textContent = data.senderAccount;
+
+      // Recipient
+      document.getElementById("r-recipient-name").textContent = data.recipientName;
+      document.getElementById("r-recipient-account").textContent = data.recipientAccount;
+      document.getElementById("r-recipient-bank").textContent = data.bank;
+
       document.getElementById("r-type").textContent = data.type;
       document.getElementById("r-ref").textContent = data.ref;
       document.getElementById("r-session").textContent = data.session;
+
       document.getElementById("receipt-screen").classList.add("show");
     }
 
