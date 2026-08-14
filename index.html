@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OPay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #1DCF9F;
+      --green-dark: #16a085;
+      --bg: #121212;
+      --card: #1e1e1e;
+      --text: #ffffff;
+      --muted: #9ca3af;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #000;
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* LOGIN */
+    #login-screen {
+      min-height: 100dvh;
+      background: linear-gradient(160deg, #1DCF9F, #0f9b7a);
+      display: flex; flex-direction: column;
+      padding: 48px 28px 40px; color: white;
+    }
+    .login-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 50px; }
+    .logo-circle {
+      width: 48px; height: 48px; background: white; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 22px; color: var(--green);
+    }
+    .login-logo span { font-size: 26px; font-weight: 700; }
+    .login-header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .login-header p { opacity: 0.9; font-size: 15px; margin-bottom: 36px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; margin-bottom: 6px; opacity: 0.9; }
+    .form-group input {
+      width: 100%; padding: 15px 16px; border: none; border-radius: 12px;
+      font-size: 16px; background: rgba(255,255,255,0.18); color: white; outline: none;
+    }
+    .login-btn {
+      width: 100%; padding: 16px; margin-top: 12px; border: none; border-radius: 14px;
+      background: white; color: var(--green-dark); font-size: 16px; font-weight: 600;
+    }
+    .demo-hint { text-align: center; margin-top: 24px; font-size: 13px; opacity: 0.8; }
+
+    /* APP */
+    #app { display: none; flex-direction: column; min-height: 100dvh; }
+
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 16px 8px;
+    }
+    .user-row { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%; background: #333;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px; position: relative;
+    }
+    .avatar .badge {
+      position: absolute; bottom: -2px; right: -2px;
+      width: 16px; height: 16px; background: #f59e0b; border-radius: 50%;
+      font-size: 9px; display: flex; align-items: center; justify-content: center;
+    }
+    .greeting { font-size: 15px; font-weight: 600; }
+    .top-icons { display: flex; gap: 14px; align-items: center; }
+    .top-icons span { font-size: 12px; background: #333; padding: 4px 8px; border-radius: 12px; }
+    .notif { position: relative; }
+    .notif .dot {
+      position: absolute; top: -4px; right: -6px;
+      background: #ef4444; color: white; font-size: 10px;
+      width: 18px; height: 18px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .balance-card {
+      margin: 8px 16px 12px;
+      background: linear-gradient(135deg, #1DCF9F, #16a085);
+      border-radius: 18px; padding: 18px 18px 14px; color: #111;
+    }
+    .balance-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .balance-label { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; }
+    .balance-amount { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+    .add-money {
+      background: #111; color: white; border: none; padding: 8px 14px;
+      border-radius: 20px; font-size: 13px; font-weight: 600;
+    }
+    .business-row {
+      margin-top: 12px; background: rgba(0,0,0,0.15); border-radius: 12px;
+      padding: 10px 14px; display: flex; justify-content: space-between;
+      align-items: center; font-size: 13px;
+    }
+
+    .content { flex: 1; padding: 0 16px 110px; overflow-y: auto; }
+
+    .tx-item {
+      background: var(--card); border-radius: 14px; padding: 14px;
+      display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+    }
+    .tx-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #1a3a2f; color: var(--green);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tx-details { flex: 1; min-width: 0; }
+    .tx-name { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tx-date { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .tx-right { text-align: right; }
+    .tx-amount { font-size: 14px; font-weight: 600; color: var(--green); }
+    .tx-status {
+      font-size: 11px; color: var(--green); background: #1a3a2f;
+      padding: 2px 8px; border-radius: 10px; margin-top: 4px; display: inline-block;
+    }
+
+    .quick-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0;
+    }
+    .quick-btn {
+      background: var(--card); border: none; border-radius: 14px;
+      padding: 16px 8px; display: flex; flex-direction: column;
+      align-items: center; gap: 8px; color: var(--text); font-size: 12px;
+    }
+    .quick-btn .icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: #1a3a2f; color: var(--green);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px;
+    }
+    .service-item {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      background: none; border: none; color: var(--text); font-size: 11px;
+    }
+    .service-icon {
+      width: 48px; height: 48px; border-radius: 14px; background: var(--card);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 430px; background: #1a1a1a;
+      border-top: 1px solid #333; display: flex; justify-content: space-around;
+      padding: 10px 0 18px; z-index: 50;
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      background: none; border: none; color: #6b7280; font-size: 11px;
+    }
+    .nav-item.active { color: var(--green); }
+    .nav-item svg { width: 22px; height: 22px; }
+
+    /* SMS Confirmation Screen */
+    #sms-screen {
+      display: none;
+      position: absolute; inset: 0;
+      background: #0d0d0d; z-index: 95;
+      padding: 40px 20px; overflow-y: auto;
+    }
+    #sms-screen.show { display: block; }
+
+    .sms-box {
+      background: #1e1e1e;
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 20px;
+    }
+    .sms-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .sms-icon {
+      width: 42px; height: 42px; background: #1a3a2f;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: var(--green); font-size: 20px;
+    }
+    .sms-title { font-size: 16px; font-weight: 600; }
+    .sms-sub { font-size: 13px; color: var(--muted); }
+
+    .sms-message {
+      background: #2a2a2a;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-line;
+      margin: 16px 0;
+      border-left: 3px solid var(--green);
+    }
+
+    .sms-note {
+      font-size: 12px;
+      color: #f59e0b;
+      background: rgba(245, 158, 11, 0.1);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .sms-actions {
+      display: flex; gap: 12px;
+    }
+    .sms-actions button {
+      flex: 1; padding: 14px; border-radius: 12px;
+      font-size: 14px; font-weight: 600; border: none;
+    }
+    .btn-view-receipt {
+      background: var(--green); color: #111;
+    }
+    .btn-done-sms {
+      background: #333; color: white;
+    }
+
+    /* Receipt */
+    #receipt-screen {
+      display: none; position: absolute; inset: 0;
+      background: #0d0d0d; z-index: 90; overflow-y: auto;
+      padding: 20px 16px 40px;
+    }
+    #receipt-screen.show { display: block; }
+
+    .receipt-header {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 20px; color: white;
+    }
+    .receipt-header button { background: none; border: none; color: white; font-size: 20px; }
+
+    .ticket {
+      background: #1c1c1c; border-radius: 16px; padding: 24px 20px; position: relative; overflow: hidden;
+    }
+    .ticket-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .ticket-logo { font-size: 22px; font-weight: 700; color: var(--green); display: flex; align-items: center; gap: 6px; }
+    .ticket-logo span {
+      width: 28px; height: 28px; background: var(--green); color: #111;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 800;
+    }
+    .ticket-title { font-size: 13px; color: var(--muted); }
+    .ticket-amount { text-align: center; margin-bottom: 8px; }
+    .ticket-amount .value { font-size: 34px; font-weight: 700; color: var(--green); }
+    .ticket-status { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+    .ticket-date { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    .ticket-divider { border-top: 1px dashed #444; margin: 18px 0; }
+    .ticket-row { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 13px; }
+    .ticket-row .label { color: var(--muted); }
+    .ticket-row .value { text-align: right; font-weight: 500; max-width: 60%; }
+    .ticket-section { margin-bottom: 6px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .ticket-footer {
+      margin-top: 24px; padding-top: 16px; border-top: 1px dashed #444;
+      font-size: 12px; color: var(--muted); line-height: 1.5; text-align: center;
+    }
+    .receipt-actions { display: flex; gap: 12px; margin-top: 24px; }
+    .receipt-actions button {
+      flex: 1; padding: 14px; border-radius: 12px; font-size: 14px; font-weight: 600;
+      border: none; background: #1a3a2f; color: var(--green);
+    }
+
+    /* Forms */
+    .page-header { display: flex; align-items: center; gap: 14px; padding: 16px; }
+    .back-btn { background: none; border: none; color: white; font-size: 22px; }
+    .page-header h2 { font-size: 18px; font-weight: 600; }
+    .form-card { background: var(--card); margin: 0 16px 16px; border-radius: 16px; padding: 20px; }
+    .input-group { margin-bottom: 16px; }
+    .input-group label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .input-group input, .input-group select {
+      width: 100%; padding: 14px; border-radius: 12px;
+      border: 1px solid #333; background: #2a2a2a; color: white; font-size: 15px; outline: none;
+    }
+    .primary-btn {
+      width: 100%; padding: 16px; border: none; border-radius: 14px;
+      background: var(--green); color: #111; font-size: 16px; font-weight: 600; margin-top: 8px;
+    }
+    .network-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .network-btn {
+      padding: 12px 6px; border-radius: 10px; border: 1px solid #333;
+      background: #2a2a2a; color: white; font-size: 12px;
+    }
+    .network-btn.active { border-color: var(--green); background: #1a3a2f; color: var(--green); }
+
+    /* PIN Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+      display: none; align-items: flex-end; justify-content: center; z-index: 100;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      background: #1e1e1e; width: 100%; max-width: 430px;
+      border-radius: 24px 24px 0 0; padding: 28px 24px 40px;
+    }
+    .modal h3 { text-align: center; margin-bottom: 8px; }
+    .modal p { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    .pin-inputs { display: flex; gap: 12px; justify-content: center; margin-bottom: 28px; }
+    .pin-inputs input {
+      width: 52px; height: 56px; border-radius: 12px;
+      border: 1px solid #333; background: #2a2a2a; color: white;
+      text-align: center; font-size: 22px; font-weight: 600;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .toast {
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-80px);
+      background: var(--green); color: #111; padding: 12px 20px; border-radius: 10px;
+      font-size: 14px; font-weight: 500; z-index: 200; opacity: 0; transition: 0.3s;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+
+    <!-- LOGIN -->
+    <div id="login-screen">
+      <div class="login-logo">
+        <div class="logo-circle">O</div>
+        <span>OPay</span>
+      </div>
+      <div class="login-header">
+        <h1>Welcome back</h1>
+        <p>Sign in to your OPay account</p>
+      </div>
+      <form onsubmit="return handleLogin(event)">
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" value="08012345678" required />
+        </div>
+        <div class="form-group">
+          <label>Password / PIN</label>
+          <input type="password" value="1234" required />
+        </div>
+        <button type="submit" class="login-btn">Sign In</button>
+      </form>
+      <p class="demo-hint">Demo mode — any credentials work</p>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="app">
+      <div id="view-home" class="view active">
+        <div class="top-bar">
+          <div class="user-row">
+            <div class="avatar">A<span class="badge">3</span></div>
+            <div class="greeting">Hi, ABOSEDE</div>
+          </div>
+          <div class="top-icons">
+            <span>HELP</span>
+            <div class="notif">🔔<div class="dot">99+</div></div>
+          </div>
+        </div>
+
+        <div class="balance-card">
+          <div class="balance-top">
+            <div>
+              <div class="balance-label">🛡 Available Balance 👁</div>
+              <div class="balance-amount" id="balance-display">₦10,500.48</div>
+            </div>
+            <button class="add-money">+ Add Money</button>
+          </div>
+          <div class="business-row">
+            <span>🏪 Business Service - Today's Sales: ₦6,300.00</span>
+            <span>›</span>
+          </div>
+        </div>
+
+        <div class="content">
+          <div class="tx-item">
+            <div class="tx-icon">↓</div>
+            <div class="tx-details">
+              <div class="tx-name">Transfer from SARAFADEEN A...</div>
+              <div class="tx-date">Aug 14th, 15:32:43</div>
+            </div>
+            <div class="tx-right">
+              <div class="tx-amount">+₦5,000.00</div>
+              <div class="tx-status">Successful</div>
+            </div>
+          </div>
+          <div class="tx-item">
+            <div class="tx-icon">↓</div>
+            <div class="tx-details">
+              <div class="tx-name">Transfer from ABDULAFEEZ AY...</div>
+              <div class="tx-date">Aug 14th, 13:32:56</div>
+            </div>
+            <div class="tx-right">
+              <div class="tx-amount">+₦3,100.00</div>
+              <div class="tx-status">Successful</div>
+            </div>
+          </div>
+
+          <div class="quick-row">
+            <button class="quick-btn" onclick="openTransfer()">
+              <div class="icon">👤</div>To OPay
+            </button>
+            <button class="quick-btn" onclick="openTransfer()">
+              <div class="icon">🏦</div>To Bank
+            </button>
+            <button class="quick-btn">
+              <div class="icon">↗</div>Withdraw
+            </button>
+          </div>
+
+          <div class="services-grid">
+            <button class="service-item" onclick="openAirtime()"><div class="service-icon">📶</div>Airtime</button>
+            <button class="service-item" onclick="openAirtime()"><div class="service-icon">📊</div>Data</button>
+            <button class="service-item"><div class="service-icon">⚽</div>Betting</button>
+            <button class="service-item"><div class="service-icon">📺</div>TV</button>
+            <button class="service-item"><div class="service-icon">🔐</div>SafeBox</button>
+            <button class="service-item"><div class="service-icon">💰</div>Loan</button>
+            <button class="service-item"><div class="service-icon">📢</div>Invitation</button>
+            <button class="service-item"><div class="service-icon">⋯</div>More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRANSFER -->
+      <div id="view-transfer" class="view">
+        <div class="page-header">
+          <button class="back-btn" onclick="switchView('home')">‹</button>
+          <h2>Transfer Money</h2>
+        </div>
+        <div class="form-card">
+          <div class="input-group">
+            <label>Recipient Account Number</label>
+            <input type="text" id="transfer-account" placeholder="10-digit account" maxlength="10" />
+          </div>
+          <div class="input-group">
+            <label>Bank</label>
+            <select id="transfer-bank">
+              <option value="">Select Bank</option>
+              <option>OPay</option>
+              <option>GTBank</option>
+              <option>Access Bank</option>
+              <option>Zenith Bank</option>
+              <option>PalmPay</option>
+              <option>Kuda</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Amount (₦)</label>
+            <input type="number" id="transfer-amount" placeholder="0.00" />
+          </div>
+          <div class="input-group">
+            <label>Narration</label>
+            <input type="text" id="transfer-narration" placeholder="Optional" />
+          </div>
+          <button class="primary-btn" onclick="startTransfer()">Continue</button>
+        </div>
+      </div>
+
+      <!-- AIRTIME -->
+      <div id="view-airtime" class="view">
+        <div class="page-header">
+          <button class="back-btn" onclick="switchView('home')">‹</button>
+          <h2>Buy Airtime</h2>
+        </div>
+        <div class="form-card">
+          <div class="input-group">
+            <label>Phone Number</label>
+            <input type="tel" id="airtime-phone" value="08012345678" />
+          </div>
+          <div class="input-group">
+            <label>Network</label>
+            <div class="network-grid">
+              <button class="network-btn active" data-net="MTN" onclick="selectNetwork(this)">MTN</button>
+              <button class="network-btn" data-net="Airtel" onclick="selectNetwork(this)">Airtel</button>
+              <button class="network-btn" data-net="Glo" onclick="selectNetwork(this)">Glo</button>
+              <button class="network-btn" data-net="9mobile" onclick="selectNetwork(this)">9mobile</button>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Amount (₦)</label>
+            <input type="number" id="airtime-amount" placeholder="100" />
+          </div>
+          <button class="primary-btn" onclick="startAirtime()">Buy Airtime</button>
+        </div>
+      </div>
+
+      <!-- ME -->
+      <div id="view-me" class="view">
+        <div class="page-header">
+          <button class="back-btn" onclick="switchView('home')">‹</button>
+          <h2>Me</h2>
+        </div>
+        <div style="padding:20px; text-align:center;">
+          <div class="avatar" style="width:70px;height:70px;margin:0 auto 12px;font-size:24px;">A</div>
+          <div style="font-size:18px;font-weight:600;">ABOSEDE</div>
+          <div style="color:var(--muted);margin-top:4px;">0801 234 5678</div>
+          <button class="primary-btn" style="margin-top:30px;" onclick="logout()">Log Out</button>
+        </div>
+      </div>
+
+      <nav class="bottom-nav" id="bottom-nav">
+        <button class="nav-item active" onclick="switchView('home')">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          Home
+        </button>
+        <button class="nav-item">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14"/></svg>
+          Rewards
+        </button>
+        <button class="nav-item">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          Finance
+        </button>
+        <button class="nav-item">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/></svg>
+          Cards
+        </button>
+        <button class="nav-item" onclick="switchView('me')">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+          Me
+        </button>
+      </nav>
+    </div>
+
+    <!-- ===== SMS CONFIRMATION SCREEN (Option A) ===== -->
+    <div id="sms-screen">
+      <div style="text-align:center; margin-bottom:10px;">
+        <div style="font-size:40px; margin-bottom:8px;">📱</div>
+        <h2 style="font-size:20px; font-weight:700;">SMS Sent</h2>
+        <p style="color:var(--muted); font-size:14px;">Simulated message to recipient</p>
+      </div>
+
+      <div class="sms-box">
+        <div class="sms-header">
+          <div class="sms-icon">💬</div>
+          <div>
+            <div class="sms-title">Message to Recipient</div>
+            <div class="sms-sub" id="sms-number">to 0803****375</div>
+          </div>
+        </div>
+
+        <div class="sms-note">
+          ⚠️ This is a <strong>simulated SMS</strong> for demo purposes only. No real message was sent.
+        </div>
+
+        <div class="sms-message" id="sms-text">
+OPay Alert: You have received ₦3,100.00 from ABDULAFEEZ AYOMIDE MUSA.
+Your new balance is ₦XX,XXX.XX.
+Ref: 260814060100790715511006
+Thank you for using OPay.
+        </div>
+
+        <div class="sms-actions">
+          <button class="btn-view-receipt" onclick="goToReceipt()">View Receipt</button>
+          <button class="btn-done-sms" onclick="closeSms()">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECEIPT -->
+    <div id="receipt-screen">
+      <div class="receipt-header">
+        <button onclick="closeReceipt()">‹</button>
+        <span style="font-weight:600;">Share Receipt</span>
+      </div>
+
+      <div class="ticket">
+        <div class="ticket-top">
+          <div class="ticket-logo"><span>O</span> OPay</div>
+          <div class="ticket-title">Transaction Receipt</div>
+        </div>
+
+        <div class="ticket-amount">
+          <div class="value" id="r-amount">₦3,100.00</div>
+        </div>
+        <div class="ticket-status">Successful</div>
+        <div class="ticket-date" id="r-date">Aug 14th, 2026 13:32:56</div>
+
+        <div class="ticket-divider"></div>
+
+        <div class="ticket-section">Recipient Details</div>
+        <div class="ticket-row">
+          <span class="label"></span>
+          <span class="value" id="r-recipient">ABOSEDE ALICE SAMUEL<br>OPay | 803****375</span>
+        </div>
+
+        <div class="ticket-section" style="margin-top:16px;">Sender Details</div>
+        <div class="ticket-row">
+          <span class="label"></span>
+          <span class="value" id="r-sender">ABDULAFEEZ AYOMIDE MUSA<br>PalmPay | 906****202</span>
+        </div>
+
+        <div class="ticket-divider"></div>
+
+        <div class="ticket-row">
+          <span class="label">Transaction Type</span>
+          <span class="value" id="r-type">Bank Deposit</span>
+        </div>
+        <div class="ticket-row">
+          <span class="label">Transaction No.</span>
+          <span class="value" id="r-ref" style="font-size:11px;">260814060100790715511006</span>
+        </div>
+        <div class="ticket-row">
+          <span class="label">Session ID</span>
+          <span class="value" id="r-session" style="font-size:11px;">100033260814123255415342851845</span>
+        </div>
+
+        <div class="ticket-footer">
+          Enjoy a better life with OPay. Get free transfers, withdrawals, bill payments, instant loans, and good annual interest on your savings. OPay is licensed by the Central Bank of Nigeria and insured by the NDIC.
+        </div>
+      </div>
+
+      <div class="receipt-actions">
+        <button onclick="shareReceipt()">📷 Share as image</button>
+        <button onclick="shareReceipt()">📄 Share as PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN Modal -->
+  <div class="modal-overlay" id="pin-modal">
+    <div class="modal">
+      <h3>Enter Transaction PIN</h3>
+      <p id="pin-desc">Confirm your transaction</p>
+      <div class="pin-inputs">
+        <input type="password" maxlength="1" inputmode="numeric" oninput="movePin(this,1)" />
+        <input type="password" maxlength="1" inputmode="numeric" oninput="movePin(this,2)" />
+        <input type="password" maxlength="1" inputmode="numeric" oninput="movePin(this,3)" />
+        <input type="password" maxlength="1" inputmode="numeric" oninput="movePin(this,4)" />
+      </div>
+      <button class="primary-btn" onclick="confirmPin()">Confirm</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let balance = 10500.48;
+    let selectedNetwork = "MTN";
+    let pendingAction = null;
+    let lastReceipt = null;
+
+    function handleLogin(e) {
+      e.preventDefault();
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("app").style.display = "flex";
+      return false;
+    }
+
+    function switchView(view) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + view).classList.add("active");
+      document.getElementById("bottom-nav").style.display =
+        (view === "transfer" || view === "airtime") ? "none" : "flex";
+    }
+
+    function openTransfer() { switchView("transfer"); }
+    function openAirtime() { switchView("airtime"); }
+
+    function selectNetwork(btn) {
+      document.querySelectorAll(".network-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedNetwork = btn.dataset.net;
+    }
+
+    function generateRef() {
+      return "26" + Date.now().toString().slice(-16);
+    }
+    function generateSession() {
+      return "1000" + Date.now().toString() + Math.floor(Math.random()*1000);
+    }
+
+    function startTransfer() {
+      const account = document.getElementById("transfer-account").value.trim();
+      const bank = document.getElementById("transfer-bank").value;
+      const amount = parseFloat(document.getElementById("transfer-amount").value);
+      if (!account || account.length < 10) return showToast("Enter valid account");
+      if (!bank) return showToast("Select bank");
+      if (!amount || amount < 100) return showToast("Min ₦100");
+      if (amount > balance) return showToast("Insufficient balance");
+
+      pendingAction = { type: "transfer", amount, recipient: account, bank };
+      document.getElementById("pin-desc").textContent = `Transfer ₦${amount.toLocaleString()} to ${account}`;
+      openPinModal();
+    }
+
+    function startAirtime() {
+      const phone = document.getElementById("airtime-phone").value.trim();
+      const amount = parseFloat(document.getElementById("airtime-amount").value);
+      if (!phone || phone.length < 10) return showToast("Enter valid phone");
+      if (!amount || amount < 50) return showToast("Min ₦50");
+      if (amount > balance) return showToast("Insufficient balance");
+
+      pendingAction = { type: "airtime", amount, recipient: phone, bank: selectedNetwork };
+      document.getElementById("pin-desc").textContent = `${selectedNetwork} Airtime ₦${amount.toLocaleString()}`;
+      openPinModal();
+    }
+
+    function openPinModal() {
+      document.getElementById("pin-modal").classList.add("show");
+      document.querySelectorAll(".pin-inputs input").forEach(i => i.value = "");
+      document.querySelector(".pin-inputs input").focus();
+    }
+    function closePinModal() {
+      document.getElementById("pin-modal").classList.remove("show");
+    }
+    function movePin(el, next) {
+      if (el.value && next < 4) document.querySelectorAll(".pin-inputs input")[next].focus();
+    }
+
+    function confirmPin() {
+      const pins = [...document.querySelectorAll(".pin-inputs input")].map(i => i.value).join("");
+      if (pins.length < 4) return showToast("Enter 4-digit PIN");
+      closePinModal();
+
+      if (pendingAction) {
+        balance -= pendingAction.amount;
+        document.getElementById("balance-display").textContent = "₦" + balance.toLocaleString('en-NG', {minimumFractionDigits:2});
+
+        const now = new Date();
+        const dateStr = now.toLocaleString('en-NG', {
+          month: 'short', day: 'numeric', year: 'numeric',
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+        }).replace(',', '');
+
+        const ref = generateRef();
+        const session = generateSession();
+
+        lastReceipt = {
+          amount: pendingAction.amount,
+          type: pendingAction.type === "transfer" ? "Bank Deposit" : "Airtime Purchase",
+          recipient: pendingAction.type === "transfer" 
+            ? `ABOSEDE ALICE SAMUEL<br>OPay | ${pendingAction.recipient.slice(0,3)}****${pendingAction.recipient.slice(-3)}`
+            : `${pendingAction.recipient}<br>${pendingAction.bank}`,
+          sender: "ABDULAFEEZ AYOMIDE MUSA<br>PalmPay | 906****202",
+          date: dateStr,
+          ref: ref,
+          session: session,
+          phone: pendingAction.recipient
+        };
+
+        // Show SMS simulation first (Option A)
+        showSmsSimulation(lastReceipt);
+
+        document.getElementById("transfer-account").value = "";
+        document.getElementById("transfer-amount").value = "";
+        document.getElementById("airtime-amount").value = "";
+      }
+      pendingAction = null;
+    }
+
+    // ===== OPTION A: Simulated SMS =====
+    function showSmsSimulation(data) {
+      const masked = data.phone.length >= 10 
+        ? data.phone.slice(0,4) + "****" + data.phone.slice(-3) 
+        : data.phone;
+
+      document.getElementById("sms-number").textContent = "to " + masked;
+
+      const smsText = `OPay Alert: You have received ₦${data.amount.toLocaleString('en-NG', {minimumFractionDigits:2})} from ABDULAFEEZ AYOMIDE MUSA.
+Your new balance is ₦XX,XXX.XX.
+Ref: ${data.ref}
+Thank you for using OPay.`;
+
+      document.getElementById("sms-text").textContent = smsText;
+      document.getElementById("sms-screen").classList.add("show");
+    }
+
+    function goToReceipt() {
+      document.getElementById("sms-screen").classList.remove("show");
+      showReceipt(lastReceipt);
+    }
+
+    function closeSms() {
+      document.getElementById("sms-screen").classList.remove("show");
+      switchView("home");
+    }
+
+    function showReceipt(data) {
+      document.getElementById("r-amount").textContent = "₦" + data.amount.toLocaleString('en-NG', {minimumFractionDigits:2});
+      document.getElementById("r-date").textContent = data.date;
+      document.getElementById("r-recipient").innerHTML = data.recipient;
+      document.getElementById("r-sender").innerHTML = data.sender;
+      document.getElementById("r-type").textContent = data.type;
+      document.getElementById("r-ref").textContent = data.ref;
+      document.getElementById("r-session").textContent = data.session;
+      document.getElementById("receipt-screen").classList.add("show");
+    }
+
+    function closeReceipt() {
+      document.getElementById("receipt-screen").classList.remove("show");
+      switchView("home");
+    }
+
+    function shareReceipt() {
+      showToast("Receipt ready to share");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    function logout() {
+      document.getElementById("app").style.display = "none";
+      document.getElementById("login-screen").style.display = "flex";
+      document.getElementById("receipt-screen").classList.remove("show");
+      document.getElementById("sms-screen").classList.remove("show");
+      switchView("home");
+    }
+
+    document.getElementById("pin-modal").addEventListener("click", e => {
+      if (e.target.id === "pin-modal") closePinModal();
+    });
+  </script>
+</body>
+</html>
