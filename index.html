@@ -170,83 +170,187 @@
     .nav-item.active { color: var(--green); }
     .nav-item svg { width: 22px; height: 22px; }
 
-    /* SMS Confirmation Screen */
-    #sms-screen {
-      display: none;
-      position: absolute; inset: 0;
-      background: #0d0d0d; z-index: 95;
-      padding: 40px 20px; overflow-y: auto;
+    /* ===== TRANSFER PAGE (matches screenshot) ===== */
+    .transfer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
     }
-    #sms-screen.show { display: block; }
+    .transfer-header .back {
+      background: none; border: none; color: white; font-size: 22px;
+    }
+    .transfer-header h2 {
+      font-size: 17px; font-weight: 600;
+    }
+    .transfer-header .history {
+      color: var(--green); font-size: 14px; font-weight: 500;
+    }
+
+    .ad-banner {
+      margin: 0 16px 12px;
+      background: linear-gradient(90deg, #0a3d2e, #1a5c45);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .ad-banner .ad-text h3 {
+      font-size: 15px; font-weight: 700; margin-bottom: 4px;
+    }
+    .ad-banner .ad-text p {
+      font-size: 12px; opacity: 0.9;
+    }
+    .ad-banner .claim-btn {
+      background: white; color: #111;
+      border: none; padding: 8px 14px;
+      border-radius: 20px; font-size: 12px; font-weight: 600;
+    }
+
+    .free-transfer {
+      margin: 0 16px 16px;
+      background: #4c1d95;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .transfer-card {
+      background: var(--card);
+      margin: 0 16px 16px;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .transfer-card label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .transfer-card input, .transfer-card select {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #333;
+      padding: 12px 0;
+      color: white;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 18px;
+    }
+    .transfer-card input::placeholder {
+      color: #555;
+    }
+    .next-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--green);
+      color: #111;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .monitor-row {
+      margin: 0 16px 16px;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .monitor-row .icon {
+      width: 36px; height: 36px;
+      background: #1a3a2f;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--green);
+    }
+
+    .recents-section {
+      margin: 0 16px;
+    }
+    .recents-tabs {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 8px;
+    }
+    .recents-tabs span {
+      font-size: 14px;
+      color: var(--muted);
+      padding-bottom: 8px;
+      cursor: pointer;
+    }
+    .recents-tabs span.active {
+      color: var(--green);
+      border-bottom: 2px solid var(--green);
+    }
+    .recent-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid #222;
+    }
+    .recent-item .name {
+      font-size: 14px; font-weight: 500;
+    }
+    .recent-item .details {
+      font-size: 12px; color: var(--muted); margin-top: 2px;
+    }
+    .recent-item .circle {
+      width: 28px; height: 28px;
+      border: 2px solid var(--green);
+      border-radius: 50%;
+    }
+
+    /* SMS + Receipt screens (same as before) */
+    #sms-screen, #receipt-screen {
+      display: none; position: absolute; inset: 0;
+      background: #0d0d0d; z-index: 95; overflow-y: auto;
+      padding: 24px 16px 40px;
+    }
+    #sms-screen.show, #receipt-screen.show { display: block; }
 
     .sms-box {
-      background: #1e1e1e;
-      border-radius: 16px;
-      padding: 24px;
-      margin-top: 20px;
+      background: #1e1e1e; border-radius: 16px; padding: 24px; margin-top: 20px;
     }
-    .sms-header {
-      display: flex; align-items: center; gap: 10px;
-      margin-bottom: 16px;
-    }
+    .sms-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
     .sms-icon {
-      width: 42px; height: 42px; background: #1a3a2f;
-      border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      color: var(--green); font-size: 20px;
+      width: 42px; height: 42px; background: #1a3a2f; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; color: var(--green); font-size: 20px;
     }
-    .sms-title { font-size: 16px; font-weight: 600; }
-    .sms-sub { font-size: 13px; color: var(--muted); }
-
     .sms-message {
-      background: #2a2a2a;
-      border-radius: 12px;
-      padding: 16px;
-      font-size: 14px;
-      line-height: 1.6;
-      white-space: pre-line;
-      margin: 16px 0;
-      border-left: 3px solid var(--green);
+      background: #2a2a2a; border-radius: 12px; padding: 16px;
+      font-size: 14px; line-height: 1.6; white-space: pre-line;
+      margin: 16px 0; border-left: 3px solid var(--green);
     }
-
     .sms-note {
-      font-size: 12px;
-      color: #f59e0b;
-      background: rgba(245, 158, 11, 0.1);
-      padding: 10px 14px;
-      border-radius: 8px;
-      margin-bottom: 20px;
+      font-size: 12px; color: #f59e0b; background: rgba(245,158,11,0.1);
+      padding: 10px 14px; border-radius: 8px; margin-bottom: 20px;
     }
-
-    .sms-actions {
-      display: flex; gap: 12px;
-    }
+    .sms-actions { display: flex; gap: 12px; }
     .sms-actions button {
-      flex: 1; padding: 14px; border-radius: 12px;
-      font-size: 14px; font-weight: 600; border: none;
+      flex: 1; padding: 14px; border-radius: 12px; font-size: 14px; font-weight: 600; border: none;
     }
-    .btn-view-receipt {
-      background: var(--green); color: #111;
-    }
-    .btn-done-sms {
-      background: #333; color: white;
-    }
-
-    /* Receipt */
-    #receipt-screen {
-      display: none; position: absolute; inset: 0;
-      background: #0d0d0d; z-index: 90; overflow-y: auto;
-      padding: 20px 16px 40px;
-    }
-    #receipt-screen.show { display: block; }
-
-    .receipt-header {
-      display: flex; align-items: center; gap: 12px;
-      margin-bottom: 20px; color: white;
-    }
-    .receipt-header button { background: none; border: none; color: white; font-size: 20px; }
+    .btn-view-receipt { background: var(--green); color: #111; }
+    .btn-done-sms { background: #333; color: white; }
 
     .ticket {
-      background: #1c1c1c; border-radius: 16px; padding: 24px 20px; position: relative; overflow: hidden;
+      background: #1c1c1c; border-radius: 16px; padding: 24px 20px;
     }
     .ticket-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
     .ticket-logo { font-size: 22px; font-weight: 700; color: var(--green); display: flex; align-items: center; gap: 6px; }
@@ -255,16 +359,15 @@
       border-radius: 50%; display: flex; align-items: center; justify-content: center;
       font-size: 14px; font-weight: 800;
     }
-    .ticket-title { font-size: 13px; color: var(--muted); }
     .ticket-amount { text-align: center; margin-bottom: 8px; }
     .ticket-amount .value { font-size: 34px; font-weight: 700; color: var(--green); }
-    .ticket-status { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+    .ticket-status { text-align: center; color: var(--muted); font-size: 14px; }
     .ticket-date { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 24px; }
     .ticket-divider { border-top: 1px dashed #444; margin: 18px 0; }
     .ticket-row { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 13px; }
     .ticket-row .label { color: var(--muted); }
     .ticket-row .value { text-align: right; font-weight: 500; max-width: 60%; }
-    .ticket-section { margin-bottom: 6px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .ticket-section { margin-bottom: 6px; font-size: 12px; color: var(--muted); text-transform: uppercase; }
     .ticket-footer {
       margin-top: 24px; padding-top: 16px; border-top: 1px dashed #444;
       font-size: 12px; color: var(--muted); line-height: 1.5; text-align: center;
@@ -275,10 +378,8 @@
       border: none; background: #1a3a2f; color: var(--green);
     }
 
-    /* Forms */
     .page-header { display: flex; align-items: center; gap: 14px; padding: 16px; }
     .back-btn { background: none; border: none; color: white; font-size: 22px; }
-    .page-header h2 { font-size: 18px; font-weight: 600; }
     .form-card { background: var(--card); margin: 0 16px 16px; border-radius: 16px; padding: 20px; }
     .input-group { margin-bottom: 16px; }
     .input-group label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
@@ -297,7 +398,6 @@
     }
     .network-btn.active { border-color: var(--green); background: #1a3a2f; color: var(--green); }
 
-    /* PIN Modal */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.7);
       display: none; align-items: flex-end; justify-content: center; z-index: 100;
@@ -356,6 +456,7 @@
 
     <!-- MAIN APP -->
     <div id="app">
+      <!-- HOME -->
       <div id="view-home" class="view active">
         <div class="top-bar">
           <div class="user-row">
@@ -431,38 +532,83 @@
         </div>
       </div>
 
-      <!-- TRANSFER -->
+      <!-- ========== TRANSFER PAGE (NEW DESIGN) ========== -->
       <div id="view-transfer" class="view">
-        <div class="page-header">
-          <button class="back-btn" onclick="switchView('home')">‹</button>
-          <h2>Transfer Money</h2>
+        <div class="transfer-header">
+          <button class="back" onclick="switchView('home')">‹</button>
+          <h2>Transfer To Bank Account</h2>
+          <span class="history">History</span>
         </div>
-        <div class="form-card">
-          <div class="input-group">
-            <label>Recipient Account Number</label>
-            <input type="text" id="transfer-account" placeholder="10-digit account" maxlength="10" />
+
+        <!-- Ad Banner -->
+        <div class="ad-banner">
+          <div class="ad-text">
+            <h3>Deposit & Claim up to 100% Coupon</h3>
+            <p>iLOTBET Special Offer</p>
           </div>
-          <div class="input-group">
-            <label>Bank</label>
-            <select id="transfer-bank">
-              <option value="">Select Bank</option>
-              <option>OPay</option>
-              <option>GTBank</option>
-              <option>Access Bank</option>
-              <option>Zenith Bank</option>
-              <option>PalmPay</option>
-              <option>Kuda</option>
-            </select>
+          <button class="claim-btn">Claim Now</button>
+        </div>
+
+        <!-- Free transfers -->
+        <div class="free-transfer">
+          ⚡ Free transfers for the day: 2
+        </div>
+
+        <!-- Form Card -->
+        <div class="transfer-card">
+          <label>Recipient Account</label>
+          <input type="text" id="transfer-account" placeholder="Enter 10 digits Account Number" maxlength="10" />
+
+          <label>Recipient Name</label>
+          <input type="text" id="transfer-name" placeholder="Enter Recipient Full Name" />
+
+          <label>Select Bank</label>
+          <select id="transfer-bank">
+            <option value="">Select Bank</option>
+            <option>OPay</option>
+            <option>GTBank</option>
+            <option>Access Bank</option>
+            <option>Zenith Bank</option>
+            <option>UBA</option>
+            <option>First Bank</option>
+            <option>PalmPay</option>
+            <option>Kuda</option>
+          </select>
+
+          <label>Amount (₦)</label>
+          <input type="number" id="transfer-amount" placeholder="0.00" />
+
+          <button class="next-btn" onclick="startTransfer()">Next</button>
+        </div>
+
+        <!-- Monitor -->
+        <div class="monitor-row">
+          <div class="icon">📡</div>
+          <div style="flex:1">Bank Transfer Success Rate Monitor</div>
+          <span>›</span>
+        </div>
+
+        <!-- Recents -->
+        <div class="recents-section">
+          <div class="recents-tabs">
+            <span class="active">Recents</span>
+            <span>Favourites</span>
           </div>
-          <div class="input-group">
-            <label>Amount (₦)</label>
-            <input type="number" id="transfer-amount" placeholder="0.00" />
+
+          <div class="recent-item">
+            <div>
+              <div class="name">YETUNDE OLUBUKONLA FAGBEMI</div>
+              <div class="details">9031421699 OPay</div>
+            </div>
+            <div class="circle"></div>
           </div>
-          <div class="input-group">
-            <label>Narration</label>
-            <input type="text" id="transfer-narration" placeholder="Optional" />
+          <div class="recent-item">
+            <div>
+              <div class="name">FAITH SAMUEL TAIYELOLU</div>
+              <div class="details">6562147259 OPay</div>
+            </div>
+            <div class="circle"></div>
           </div>
-          <button class="primary-btn" onclick="startTransfer()">Continue</button>
         </div>
       </div>
 
@@ -532,7 +678,7 @@
       </nav>
     </div>
 
-    <!-- ===== SMS CONFIRMATION SCREEN (Option A) ===== -->
+    <!-- SMS SCREEN -->
     <div id="sms-screen">
       <div style="text-align:center; margin-bottom:10px;">
         <div style="font-size:40px; margin-bottom:8px;">📱</div>
@@ -544,8 +690,8 @@
         <div class="sms-header">
           <div class="sms-icon">💬</div>
           <div>
-            <div class="sms-title">Message to Recipient</div>
-            <div class="sms-sub" id="sms-number">to 0803****375</div>
+            <div style="font-weight:600;">Message to Recipient</div>
+            <div style="font-size:13px;color:var(--muted);" id="sms-number">to 0803****375</div>
           </div>
         </div>
 
@@ -553,12 +699,7 @@
           ⚠️ This is a <strong>simulated SMS</strong> for demo purposes only. No real message was sent.
         </div>
 
-        <div class="sms-message" id="sms-text">
-OPay Alert: You have received ₦3,100.00 from ABDULAFEEZ AYOMIDE MUSA.
-Your new balance is ₦XX,XXX.XX.
-Ref: 260814060100790715511006
-Thank you for using OPay.
-        </div>
+        <div class="sms-message" id="sms-text"></div>
 
         <div class="sms-actions">
           <button class="btn-view-receipt" onclick="goToReceipt()">View Receipt</button>
@@ -569,8 +710,8 @@ Thank you for using OPay.
 
     <!-- RECEIPT -->
     <div id="receipt-screen">
-      <div class="receipt-header">
-        <button onclick="closeReceipt()">‹</button>
+      <div class="receipt-header" style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+        <button onclick="closeReceipt()" style="background:none;border:none;color:white;font-size:20px;">‹</button>
         <span style="font-weight:600;">Share Receipt</span>
       </div>
 
@@ -581,23 +722,23 @@ Thank you for using OPay.
         </div>
 
         <div class="ticket-amount">
-          <div class="value" id="r-amount">₦3,100.00</div>
+          <div class="value" id="r-amount">₦0.00</div>
         </div>
         <div class="ticket-status">Successful</div>
-        <div class="ticket-date" id="r-date">Aug 14th, 2026 13:32:56</div>
+        <div class="ticket-date" id="r-date"></div>
 
         <div class="ticket-divider"></div>
 
         <div class="ticket-section">Recipient Details</div>
         <div class="ticket-row">
           <span class="label"></span>
-          <span class="value" id="r-recipient">ABOSEDE ALICE SAMUEL<br>OPay | 803****375</span>
+          <span class="value" id="r-recipient"></span>
         </div>
 
         <div class="ticket-section" style="margin-top:16px;">Sender Details</div>
         <div class="ticket-row">
           <span class="label"></span>
-          <span class="value" id="r-sender">ABDULAFEEZ AYOMIDE MUSA<br>PalmPay | 906****202</span>
+          <span class="value">ABDULAFEEZ AYOMIDE MUSA<br>PalmPay | 906****202</span>
         </div>
 
         <div class="ticket-divider"></div>
@@ -608,11 +749,11 @@ Thank you for using OPay.
         </div>
         <div class="ticket-row">
           <span class="label">Transaction No.</span>
-          <span class="value" id="r-ref" style="font-size:11px;">260814060100790715511006</span>
+          <span class="value" id="r-ref" style="font-size:11px;"></span>
         </div>
         <div class="ticket-row">
           <span class="label">Session ID</span>
-          <span class="value" id="r-session" style="font-size:11px;">100033260814123255415342851845</span>
+          <span class="value" id="r-session" style="font-size:11px;"></span>
         </div>
 
         <div class="ticket-footer">
@@ -682,15 +823,24 @@ Thank you for using OPay.
 
     function startTransfer() {
       const account = document.getElementById("transfer-account").value.trim();
+      const name = document.getElementById("transfer-name").value.trim();
       const bank = document.getElementById("transfer-bank").value;
       const amount = parseFloat(document.getElementById("transfer-amount").value);
-      if (!account || account.length < 10) return showToast("Enter valid account");
+
+      if (!account || account.length < 10) return showToast("Enter valid 10-digit account");
+      if (!name) return showToast("Enter recipient name");
       if (!bank) return showToast("Select bank");
-      if (!amount || amount < 100) return showToast("Min ₦100");
+      if (!amount || amount < 100) return showToast("Minimum transfer is ₦100");
       if (amount > balance) return showToast("Insufficient balance");
 
-      pendingAction = { type: "transfer", amount, recipient: account, bank };
-      document.getElementById("pin-desc").textContent = `Transfer ₦${amount.toLocaleString()} to ${account}`;
+      pendingAction = { 
+        type: "transfer", 
+        amount, 
+        recipient: account, 
+        recipientName: name.toUpperCase(),
+        bank 
+      };
+      document.getElementById("pin-desc").textContent = `Transfer ₦${amount.toLocaleString()} to ${name}`;
       openPinModal();
     }
 
@@ -701,7 +851,7 @@ Thank you for using OPay.
       if (!amount || amount < 50) return showToast("Min ₦50");
       if (amount > balance) return showToast("Insufficient balance");
 
-      pendingAction = { type: "airtime", amount, recipient: phone, bank: selectedNetwork };
+      pendingAction = { type: "airtime", amount, recipient: phone, recipientName: phone, bank: selectedNetwork };
       document.getElementById("pin-desc").textContent = `${selectedNetwork} Airtime ₦${amount.toLocaleString()}`;
       openPinModal();
     }
@@ -739,35 +889,34 @@ Thank you for using OPay.
         lastReceipt = {
           amount: pendingAction.amount,
           type: pendingAction.type === "transfer" ? "Bank Deposit" : "Airtime Purchase",
-          recipient: pendingAction.type === "transfer" 
-            ? `ABOSEDE ALICE SAMUEL<br>OPay | ${pendingAction.recipient.slice(0,3)}****${pendingAction.recipient.slice(-3)}`
-            : `${pendingAction.recipient}<br>${pendingAction.bank}`,
-          sender: "ABDULAFEEZ AYOMIDE MUSA<br>PalmPay | 906****202",
+          recipientName: pendingAction.recipientName,
+          recipient: pendingAction.recipient,
+          bank: pendingAction.bank,
           date: dateStr,
           ref: ref,
-          session: session,
-          phone: pendingAction.recipient
+          session: session
         };
 
-        // Show SMS simulation first (Option A)
         showSmsSimulation(lastReceipt);
 
+        // Clear form
         document.getElementById("transfer-account").value = "";
+        document.getElementById("transfer-name").value = "";
         document.getElementById("transfer-amount").value = "";
         document.getElementById("airtime-amount").value = "";
       }
       pendingAction = null;
     }
 
-    // ===== OPTION A: Simulated SMS =====
     function showSmsSimulation(data) {
-      const masked = data.phone.length >= 10 
-        ? data.phone.slice(0,4) + "****" + data.phone.slice(-3) 
-        : data.phone;
+      const masked = data.recipient.length >= 10 
+        ? data.recipient.slice(0,4) + "****" + data.recipient.slice(-3) 
+        : data.recipient;
 
       document.getElementById("sms-number").textContent = "to " + masked;
 
       const smsText = `OPay Alert: You have received ₦${data.amount.toLocaleString('en-NG', {minimumFractionDigits:2})} from ABDULAFEEZ AYOMIDE MUSA.
+Recipient: ${data.recipientName}
 Your new balance is ₦XX,XXX.XX.
 Ref: ${data.ref}
 Thank you for using OPay.`;
@@ -789,8 +938,7 @@ Thank you for using OPay.`;
     function showReceipt(data) {
       document.getElementById("r-amount").textContent = "₦" + data.amount.toLocaleString('en-NG', {minimumFractionDigits:2});
       document.getElementById("r-date").textContent = data.date;
-      document.getElementById("r-recipient").innerHTML = data.recipient;
-      document.getElementById("r-sender").innerHTML = data.sender;
+      document.getElementById("r-recipient").innerHTML = `${data.recipientName}<br>${data.bank} | ${data.recipient.slice(0,3)}****${data.recipient.slice(-3)}`;
       document.getElementById("r-type").textContent = data.type;
       document.getElementById("r-ref").textContent = data.ref;
       document.getElementById("r-session").textContent = data.session;
